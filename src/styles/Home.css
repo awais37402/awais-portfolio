@@ -137,6 +137,12 @@
   padding: 6px;
   background: linear-gradient(135deg, #F7971E, #FFD200);
   box-shadow: 0 0 50px rgba(247,151,30,0.4);
+  
+  /* Prevents collapsing on mobile navigation */
+  flex-shrink: 0; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* The Actual Image */
@@ -145,9 +151,12 @@
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
-  /* Creates a nice gap between the image and the orange glowing ring */
   border: 4px solid var(--bg-secondary); 
   background: var(--bg-secondary);
+  
+  /* Forces visibility if Framer Motion glitches */
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 /* Floating Tech Chips */
@@ -159,7 +168,7 @@
   border-radius: 10px;
   font-size: 12px; 
   font-weight: 600;
-  color: #ffffff; /* 👈 FORCED WHITE TEXT IN BOTH THEMES */
+  color: #ffffff; 
   backdrop-filter: blur(10px);
   z-index: 3;
   box-shadow: 0 10px 30px rgba(0,0,0,0.4);
