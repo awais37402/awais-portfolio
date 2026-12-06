@@ -1,0 +1,313 @@
+/* src/styles/global.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* { 
+  margin: 0; 
+  padding: 0; 
+  box-sizing: border-box; 
+}
+
+:root {
+  --bg-primary: #101114;
+  --bg-secondary: #1B1D23;
+  --bg-tertiary: #24262d;
+  --accent: #F7971E;
+  --accent-2: #FFD200;
+  --text: #ffffff;
+  --text-muted: #a0a3ad;
+  --border: rgba(255, 255, 255, 0.06);
+  --radius: 14px;
+}
+
+body.light-theme {
+  --bg-primary: #f3f4f7;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e8eaf0;
+  --text: #101114;
+  --text-muted: #555a66;
+  --border: rgba(0, 0, 0, 0.08);
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text);
+}
+
+body { 
+  transition: background 0.3s, color 0.3s; 
+}
+
+/* --- Loader Animation --- */
+.loader-screen {
+  width: 100vw; 
+  height: 100vh;
+  display: flex; 
+  flex-direction: column;
+  align-items: center; 
+  justify-content: center;
+  gap: 20px;
+  background: #101114; 
+  color: #fff;
+}
+
+.loader-logo {
+  width: 70px; 
+  height: 70px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #F7971E, #FFD200);
+  display: grid; 
+  place-items: center;
+  font-weight: 800; 
+  font-size: 24px; 
+  color: #101114;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.loader-bar {
+  width: 200px; 
+  height: 4px;
+  background: #24262d; 
+  border-radius: 99px; 
+  overflow: hidden;
+}
+
+.loader-bar span {
+  display: block; 
+  height: 100%; 
+  width: 40%;
+  background: linear-gradient(90deg, #F7971E, #FFD200);
+  border-radius: 99px;
+  animation: slide 1.2s ease-in-out infinite;
+}
+
+.loader-screen p { 
+  color: #a0a3ad; 
+  font-size: 13px; 
+  letter-spacing: 1px; 
+}
+
+@keyframes pulse { 
+  0%, 100% { transform: scale(1); } 
+  50% { transform: scale(1.08); } 
+}
+
+@keyframes slide { 
+  0% { transform: translateX(-100%); } 
+  100% { transform: translateX(250%); } 
+}
+
+/* --- Desktop App Shell --- */
+.desktop-app {
+  width: 100vw; 
+  height: 100vh;
+  padding: 16px;
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(247,151,30,0.08), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(255,210,0,0.05), transparent 40%),
+    var(--bg-primary);
+}
+
+.app-window {
+  width: 100%; 
+  height: 100%;
+  max-width: 1600px;
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.55);
+  display: flex; 
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.app-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.content-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 28px 34px;
+  min-width: 0;
+}
+
+.content-area::-webkit-scrollbar { 
+  width: 6px; 
+}
+
+.content-area::-webkit-scrollbar-thumb { 
+  background: var(--bg-tertiary); 
+  border-radius: 4px; 
+}
+
+.section-wrapper { 
+  width: 100%; 
+  min-height: 100%; 
+}
+
+/* --- Common Typography & Buttons --- */
+.section-head { 
+  margin-bottom: 26px; 
+}
+
+.section-head h1 { 
+  font-size: 30px; 
+  font-weight: 800; 
+  letter-spacing: -0.5px; 
+}
+
+.section-head p { 
+  color: var(--text-muted); 
+  margin-top: 6px; 
+  font-size: 14px; 
+}
+
+.accent { 
+  color: var(--accent); 
+}
+
+.btn {
+  display: inline-flex; 
+  align-items: center; 
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13.5px; 
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  white-space: nowrap;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #F7971E, #FFD200);
+  color: #101114; 
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(247,151,30,0.3);
+}
+
+.btn.primary:hover { 
+  transform: translateY(-2px); 
+  box-shadow: 0 10px 26px rgba(247,151,30,0.45); 
+}
+
+.btn.ghost:hover, .btn.mini:hover { 
+  border-color: var(--accent); 
+  color: var(--accent); 
+}
+
+.btn.mini { 
+  padding: 7px 12px; 
+  font-size: 12px; 
+  border-radius: 8px; 
+}
+
+/* --- Mobile Navigation (Advanced Glass Dock) --- */
+.mobile-nav { 
+  display: none; 
+}
+
+@media (max-width: 900px) {
+  .desktop-app { 
+    padding: 0; 
+  }
+  
+  .app-window { 
+    border-radius: 0; 
+    border: none; 
+  }
+  
+  .content-area { 
+    padding: 20px; 
+    padding-bottom: 100px; /* Leaves room for floating nav */
+  }
+
+  .mobile-nav {
+    display: flex;
+    position: absolute; 
+    bottom: 16px; 
+    left: 16px; 
+    right: 16px;
+    background: rgba(27, 29, 35, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 8px 6px;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 50;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* Light mode override for the glass dock */
+  body.light-theme .mobile-nav {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: rgba(0, 0, 0, 0.05);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+
+  .mobile-nav-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: transparent; 
+    border: none;
+    color: var(--text-muted);
+    font-family: inherit; 
+    font-size: 9.5px; 
+    font-weight: 600;
+    padding: 8px 4px; 
+    cursor: pointer;
+    flex: 1;
+    transition: color 0.2s ease;
+    z-index: 2;
+  }
+
+  .mobile-nav-item:hover {
+    color: var(--text);
+  }
+
+  .mobile-nav-item.active {
+    color: var(--accent);
+  }
+
+  .mobile-icon {
+    margin-bottom: 2px;
+    transition: transform 0.2s ease;
+  }
+
+  .mobile-nav-item.active .mobile-icon {
+    transform: translateY(-2px);
+  }
+
+  /* The sliding glowing pill */
+  .mobile-active-bg {
+    position: absolute;
+    inset: 2px;
+    background: rgba(247, 151, 30, 0.12);
+    border: 1px solid rgba(247, 151, 30, 0.2);
+    border-radius: 18px;
+    z-index: 1;
+  }
+}
