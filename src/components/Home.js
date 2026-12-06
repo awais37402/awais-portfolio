@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Mail, Palette, Sparkles } from 'lucide-react';
+import { ArrowRight, Mail, Palette } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 // Import your image here (adjust the path if necessary)
 import profilePic from '../assets/profile_pic.jpg'; 
