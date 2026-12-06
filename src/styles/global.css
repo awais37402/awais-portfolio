@@ -232,32 +232,33 @@ body {
   .app-window { 
     border-radius: 0; 
     border: none; 
+    height: 100vh; /* Force full height */
   }
   
   .content-area { 
     padding: 20px; 
-    padding-bottom: 100px; /* Leaves room for floating nav */
+    padding-bottom: 110px; /* Leaves room for floating nav */
   }
 
   .mobile-nav {
     display: flex;
-    position: absolute; 
-    bottom: 16px; 
+    position: fixed; /* Fixed to the screen, not the window */
+    bottom: 20px; 
     left: 16px; 
     right: 16px;
     background: rgba(27, 29, 35, 0.85);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 24px;
     padding: 8px 6px;
     justify-content: space-around;
     align-items: center;
-    z-index: 50;
+    z-index: 9999; /* High z-index so it never hides */
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
 
-  /* Light mode override for the glass dock */
+  /* Light mode override */
   body.light-theme .mobile-nav {
     background: rgba(255, 255, 255, 0.85);
     border-color: rgba(0, 0, 0, 0.05);
@@ -301,7 +302,6 @@ body {
     transform: translateY(-2px);
   }
 
-  /* The sliding glowing pill */
   .mobile-active-bg {
     position: absolute;
     inset: 2px;
