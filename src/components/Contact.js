@@ -8,14 +8,14 @@ const contactLinks = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'awaistahir3808@gmail.com',
-    href: 'mailto:awaistahir3808@gmail.com',
+    value: 'awaistahir01234@gmail.com',
+    href: 'mailto:awaistahir01234@gmail.com',
   },
   {
     icon: MessageCircle,
     label: 'WhatsApp',
     value: 'Chat on WhatsApp',
-    href: 'https://wa.me/92321362964',
+    href: 'https://wa.me/923213762964',
   },
   {
     icon: LinkedinIcon,
