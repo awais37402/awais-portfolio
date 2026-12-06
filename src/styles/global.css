@@ -237,13 +237,13 @@ body {
   
   .content-area { 
     padding: 20px; 
-    padding-bottom: 140px; /* 👈 Increased to 140px for tall phones (itel, Samsung, etc.) */
+    padding-bottom: 180px; /* 👈 INCREASED EXTRA PADDING HERE */
   }
 
   .mobile-nav {
     display: flex;
     position: fixed; 
-    bottom: 20px; 
+    bottom: 30px; /* 👈 LIFTED THE NAV BAR HIGHER UP */
     left: 16px; 
     right: 16px;
     background: rgba(27, 29, 35, 0.85);
