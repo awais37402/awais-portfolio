@@ -1,5 +1,4 @@
 // src/components/Home.js
-
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Mail, Palette } from 'lucide-react';
@@ -91,9 +90,15 @@ export default function Home({ setActiveSection }) {
             transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
           />
           
-          {/* 👇 Removed the Framer Motion animation from this wrapper to stop the disappearing bug */}
+          {/* Standard img tag to bypass Framer Motion glitches */}
           <div className="profile-image-wrapper">
-            <img src={profilePic} alt="Awais Tahir" className="profile-image" />
+            <img 
+              src={profilePic} 
+              alt="Awais Tahir" 
+              className="profile-image" 
+              loading="eager" 
+              decoding="async"
+            />
           </div>
           
           <motion.div
