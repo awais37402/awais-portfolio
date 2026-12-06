@@ -15,7 +15,7 @@ const contactLinks = [
     icon: MessageCircle,
     label: 'WhatsApp',
     value: 'Chat on WhatsApp',
-    href: 'https://wa.me/923000000000',
+    href: 'https://wa.me/92321362964',
   },
   {
     icon: LinkedinIcon,
