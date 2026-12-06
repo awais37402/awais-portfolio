@@ -1,8 +1,9 @@
+// src/components/Home.js
+
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Mail, Palette } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
-// Import your image here (adjust the path if necessary)
 import profilePic from '../assets/profile_pic.jpg'; 
 import '../styles/Home.css';
 
@@ -79,7 +80,6 @@ export default function Home({ setActiveSection }) {
 
       <div className="home-right">
         <div className="orb-container">
-          {/* Animated Glowing Rings behind the image */}
           <motion.div
             className="orb"
             animate={{ rotate: 360 }}
@@ -91,16 +91,11 @@ export default function Home({ setActiveSection }) {
             transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
           />
           
-          {/* Profile Image Container */}
-          <motion.div
-            className="profile-image-wrapper"
-            animate={{ scale: [1, 1.02, 1] }}
-            transition={{ duration: 3, repeat: Infinity }}
-          >
+          {/* 👇 Removed the Framer Motion animation from this wrapper to stop the disappearing bug */}
+          <div className="profile-image-wrapper">
             <img src={profilePic} alt="Awais Tahir" className="profile-image" />
-          </motion.div>
+          </div>
           
-          {/* Floating Tech Chips */}
           <motion.div
             className="float-chip chip-1"
             animate={{ y: [0, -12, 0] }}
