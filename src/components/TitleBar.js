@@ -23,7 +23,7 @@ export default function TitleBar() {
         <span className="dot yellow" />
         <span className="dot green" />
       </div>
-      <div className="title-center">AWAIS PORTFOLIO — v1.0</div>
+      <div className="title-center">AWAIS PORTFOLIO </div>
       <div className="title-right">
         <span className="clock">
           {time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
