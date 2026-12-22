@@ -55,7 +55,7 @@ export default function Contact() {
     const body = encodeURIComponent(
       `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
     );
-    window.location.href = `mailto:awaistahir3808@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:awaistahir01234@gmail.com?subject=${subject}&body=${body}`;
     setSent(true);
     setTimeout(() => setSent(false), 4000);
   };
