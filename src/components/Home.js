@@ -33,7 +33,7 @@ export default function Home({ setActiveSection }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
         >
-          Full-Stack Developer
+          AutoCAD Designer <span className="accent">|</span> Full-Stack Developer
         </motion.h2>
 
         <motion.p
