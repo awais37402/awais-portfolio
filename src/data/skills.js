@@ -1,3 +1,4 @@
+// src/data/skillsData.js
 export const skillsData = [
   {
     category: 'Frontend',
@@ -24,6 +25,15 @@ export const skillsData = [
       { name: 'MongoDB', icon: '🍃' },
       { name: 'Firebase', icon: '🔥' },
       { name: 'Supabase', icon: '⚡' },
+    ],
+  },
+  {
+    category: 'CAD / Telecom',
+    skills: [
+      { name: 'AutoCAD', icon: '📐' },
+      { name: 'Tower Elevation', icon: '🗼' },
+      { name: 'EPA Analysis', icon: '📊' },
+      { name: 'As-Built Drawings', icon: '📋' },
     ],
   },
   {
