@@ -42,6 +42,7 @@ export const projectsData = [
     tech: ['React', 'CSS', 'JavaScript'],
     video: carVideo,
     isImage: false,
+    github: 'https://github.com/awais37402/cars',
   },
   {
     id: 2,
@@ -52,6 +53,7 @@ export const projectsData = [
     tech: ['React', 'Framer Motion', 'CSS'],
     video: portfolioVideo,
     isImage: false,
+    github: 'https://github.com/awais37402/awais-portfolio',
   },
   {
     id: 3,
@@ -62,6 +64,7 @@ export const projectsData = [
     tech: ['Next.js', 'Tailwind', 'Node.js'],
     video: teethVideo,
     isImage: false,
+    github: 'https://github.com/awais37402/doctor',
   },
   {
     id: 4,
@@ -72,6 +75,7 @@ export const projectsData = [
     tech: ['React', 'Context API', 'CSS'],
     video: watchVideo,
     isImage: false,
+    github: 'https://github.com/awais37402/watch',
   },
   {
     id: 5,
@@ -82,6 +86,7 @@ export const projectsData = [
     tech: ['MongoDB', 'Express', 'React'],
     video: productVideo,
     isImage: false,
+    github: 'https://github.com/awais37402/watch',
   },
   {
     id: 6,
@@ -92,6 +97,7 @@ export const projectsData = [
     tech: ['React', 'Redux', 'Node.js'],
     video: ordersVideo,
     isImage: false,
+    github: 'https://github.com/awais37402/watch',
   },
   {
     id: 7,
@@ -102,6 +108,7 @@ export const projectsData = [
     tech: ['Next.js', 'OpenAI API', 'Tailwind'],
     video: resumeVideo,
     isImage: false,
+    github: 'https://github.com/awais37402/resume',
   },
 ];
 
