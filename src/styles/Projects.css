@@ -157,7 +157,7 @@
   font-size: 11px;
   font-weight: 600;
   color: var(--text-muted);
-  margin-left: 23px; /* aligns directly under title text */
+  margin-left: 23px;
 }
 
 /* =========================================================
@@ -286,6 +286,38 @@
   background: rgba(247, 151, 30, 0.1);
   color: var(--accent);
   border: 1px solid rgba(247, 151, 30, 0.2);
+}
+
+/* =========================================================
+   GITHUB LINK BUTTON
+   ========================================================= */
+.project-github-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: 14px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.project-github-btn:hover {
+  color: var(--accent);
+  border-color: rgba(247, 151, 30, 0.45);
+  background: rgba(247, 151, 30, 0.08);
+  transform: translateY(-1px);
+}
+
+.project-github-btn svg {
+  flex-shrink: 0;
 }
 
 /* =========================================================
@@ -450,11 +482,11 @@
 
   .folder-card {
     width: 100%;
-    height: 138px; /* uniform compact height on mobile */
+    height: 138px;
   }
 
   .folder-preview {
-    height: 88px; /* crisp small 2x2 preview */
+    height: 88px;
   }
 
   .folder-meta {
@@ -472,7 +504,7 @@
   }
 
   .folder-meta h3 {
-    font-size: 12px; /* single line, never wraps */
+    font-size: 12px;
   }
 
   .folder-count {
@@ -487,5 +519,11 @@
   .projects-grid,
   .autocad-grid {
     grid-template-columns: 1fr;
+  }
+
+  .project-github-btn {
+    margin-top: 12px;
+    padding: 6px 12px;
+    font-size: 11px;
   }
 }
