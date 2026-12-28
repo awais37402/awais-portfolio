@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import { motion } from 'framer-motion';
+import profilePic from '../assets/profile_pic.jpg';
 import '../styles/Sidebar.css';
 
 const navItems = [
@@ -20,7 +21,9 @@ export default function Sidebar({ activeSection, setActiveSection }) {
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
-        <div className="brand-mark">AT</div>
+        <div className="brand-mark">
+          <img src={profilePic} alt="Awais" />
+        </div>
         <div className="brand-text">
           <strong>Awais</strong>
           <span>Developer</span>
@@ -56,7 +59,9 @@ export default function Sidebar({ activeSection, setActiveSection }) {
           </a>
         </div>
         <div className="profile-chip">
-          <div className="avatar">AT</div>
+          <div className="avatar">
+            <img src={profilePic} alt="Awais Tahir" />
+          </div>
           <div>
             <strong>Awais Tahir</strong>
             <span>Rawalpindi, PK</span>
