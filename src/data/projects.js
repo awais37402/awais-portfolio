@@ -31,6 +31,8 @@ import gd7 from '../assets/graphic-design/7.png';
 import gd8 from '../assets/graphic-design/8.jpg';
 import gd9 from '../assets/graphic-design/9.png';
 
+const BEHANCE_URL = 'https://behance.net/awaistahir3808';
+
 // ---------------- WEB DEVELOPMENT PROJECTS ----------------
 export const projectsData = [
   {
@@ -217,6 +219,7 @@ export const graphicDesignProjects = [
     tech: ['Photoshop', 'Social Media', 'Poster'],
     video: gd1,
     isImage: true,
+    behance: BEHANCE_URL,
   },
   {
     id: 202,
@@ -227,6 +230,7 @@ export const graphicDesignProjects = [
     tech: ['Illustrator', 'Logo Design', 'Branding'],
     video: gd2,
     isImage: true,
+    behance: BEHANCE_URL,
   },
   {
     id: 203,
@@ -237,6 +241,7 @@ export const graphicDesignProjects = [
     tech: ['Photoshop', 'Thumbnail', 'Compositing'],
     video: gd3,
     isImage: true,
+    behance: BEHANCE_URL,
   },
   {
     id: 204,
@@ -247,6 +252,7 @@ export const graphicDesignProjects = [
     tech: ['Figma', 'UI Mockup', 'App Design'],
     video: gd4,
     isImage: true,
+    behance: BEHANCE_URL,
   },
   {
     id: 205,
@@ -257,6 +263,7 @@ export const graphicDesignProjects = [
     tech: ['Photoshop', 'Product Ad', 'Retouching'],
     video: gd5,
     isImage: true,
+    behance: BEHANCE_URL,
   },
   {
     id: 206,
@@ -267,6 +274,7 @@ export const graphicDesignProjects = [
     tech: ['Illustrator', 'Banner', 'E-commerce'],
     video: gd6,
     isImage: true,
+    behance: BEHANCE_URL,
   },
   {
     id: 207,
@@ -277,6 +285,7 @@ export const graphicDesignProjects = [
     tech: ['Illustrator', 'Packaging', 'Label Design'],
     video: gd7,
     isImage: true,
+    behance: BEHANCE_URL,
   },
   {
     id: 208,
@@ -287,6 +296,7 @@ export const graphicDesignProjects = [
     tech: ['Photoshop', 'Poster', 'Food Ad'],
     video: gd8,
     isImage: true,
+    behance: BEHANCE_URL,
   },
   {
     id: 209,
@@ -297,6 +307,7 @@ export const graphicDesignProjects = [
     tech: ['Photoshop', 'Web Banner', 'Layout'],
     video: gd9,
     isImage: true,
+    behance: BEHANCE_URL,
   },
 ];
 
