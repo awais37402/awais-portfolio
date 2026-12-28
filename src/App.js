@@ -9,6 +9,7 @@ import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
+import Chatbot from './components/Chatbot';
 import './styles/global.css';
 
 const navItems = [
@@ -26,25 +27,20 @@ function App() {
   const [activeSection, setActiveSectionState] = useState('home');
   const [loading, setLoading] = useState(true);
   const contentRef = useRef(null);
-  const isPopRef = useRef(false);
 
-  // Loading screen
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1800);
     return () => clearTimeout(timer);
   }, []);
 
-  // Init history state on first load
   useEffect(() => {
     const hash = window.location.hash.replace('#', '');
     const initial = VALID_IDS.includes(hash) ? hash : 'home';
 
-    // Ensure current entry has a state so back button works predictably
     window.history.replaceState({ section: initial }, '', `#${initial}`);
     setActiveSectionState(initial);
 
     const onPopState = (e) => {
-      isPopRef.current = true;
       const target =
         (e.state && e.state.section) ||
         window.location.hash.replace('#', '') ||
@@ -56,19 +52,14 @@ function App() {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  // Reset scroll to top when section changes
   useEffect(() => {
     if (contentRef.current) {
       contentRef.current.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [activeSection]);
 
-  // Navigation helper that pushes history
   const setActiveSection = (id) => {
-    if (!VALID_IDS.includes(id)) return;
-    if (id === activeSection) return;
-
-    isPopRef.current = false;
+    if (!VALID_IDS.includes(id) || id === activeSection) return;
     window.history.pushState({ section: id }, '', `#${id}`);
     setActiveSectionState(id);
   };
@@ -115,6 +106,8 @@ function App() {
                 {sections[activeSection]}
               </motion.div>
             </AnimatePresence>
+
+            <Chatbot />
           </main>
         </div>
 
