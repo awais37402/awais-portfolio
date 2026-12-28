@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'; // 👈 Import useRef
+import React, { useState, useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Home, User, Code2, FolderKanban, Briefcase, Mail } from 'lucide-react';
 import TitleBar from './components/TitleBar';
@@ -20,27 +20,58 @@ const navItems = [
   { id: 'contact', label: 'Contact', icon: Mail },
 ];
 
-function App() {
-  const [activeSection, setActiveSection] = useState('home');
-  const [loading, setLoading] = useState(true);
-  
-  // 👈 1. Create a ref for the scrollable area
-  const contentRef = useRef(null);
+const VALID_IDS = navItems.map((n) => n.id);
 
+function App() {
+  const [activeSection, setActiveSectionState] = useState('home');
+  const [loading, setLoading] = useState(true);
+  const contentRef = useRef(null);
+  const isPopRef = useRef(false);
+
+  // Loading screen
   useEffect(() => {
     const timer = setTimeout(() => setLoading(false), 1800);
     return () => clearTimeout(timer);
   }, []);
 
-  // 👈 2. Reset scroll to top when activeSection changes
+  // Init history state on first load
+  useEffect(() => {
+    const hash = window.location.hash.replace('#', '');
+    const initial = VALID_IDS.includes(hash) ? hash : 'home';
+
+    // Ensure current entry has a state so back button works predictably
+    window.history.replaceState({ section: initial }, '', `#${initial}`);
+    setActiveSectionState(initial);
+
+    const onPopState = (e) => {
+      isPopRef.current = true;
+      const target =
+        (e.state && e.state.section) ||
+        window.location.hash.replace('#', '') ||
+        'home';
+      setActiveSectionState(VALID_IDS.includes(target) ? target : 'home');
+    };
+
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  // Reset scroll to top when section changes
   useEffect(() => {
     if (contentRef.current) {
-      contentRef.current.scrollTo({
-        top: 0,
-        behavior: 'smooth' // You can change to 'auto' for instant jump
-      });
+      contentRef.current.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [activeSection]);
+
+  // Navigation helper that pushes history
+  const setActiveSection = (id) => {
+    if (!VALID_IDS.includes(id)) return;
+    if (id === activeSection) return;
+
+    isPopRef.current = false;
+    window.history.pushState({ section: id }, '', `#${id}`);
+    setActiveSectionState(id);
+  };
 
   const sections = {
     home: <HomeScreen setActiveSection={setActiveSection} />,
@@ -66,9 +97,11 @@ function App() {
       <div className="app-window">
         <TitleBar />
         <div className="app-body">
-          <Sidebar activeSection={activeSection} setActiveSection={setActiveSection} />
-          
-          {/* 👈 3. Attach the ref to the scrollable <main> tag */}
+          <Sidebar
+            activeSection={activeSection}
+            setActiveSection={setActiveSection}
+          />
+
           <main className="content-area" ref={contentRef}>
             <AnimatePresence mode="wait">
               <motion.div
@@ -84,7 +117,7 @@ function App() {
             </AnimatePresence>
           </main>
         </div>
-        
+
         <nav className="mobile-nav">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -99,7 +132,7 @@ function App() {
                   <motion.div
                     layoutId="mobilePill"
                     className="mobile-active-bg"
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                   />
                 )}
                 <Icon size={18} className="mobile-icon" />
@@ -108,7 +141,6 @@ function App() {
             );
           })}
         </nav>
-        
       </div>
     </div>
   );
