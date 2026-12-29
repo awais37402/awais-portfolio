@@ -1,8 +1,11 @@
+// src/components/Contact.js
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, MessageCircle, Send } from 'lucide-react';
+import { Mail, MessageCircle, Send, Briefcase, DollarSign, User } from 'lucide-react';
 import { LinkedinIcon, GithubIcon, BehanceIcon } from './BrandIcons';
 import '../styles/Contact.css';
+
+const WHATSAPP_NUMBER = '923213762964'; // 923213762964 without + or spaces
 
 const contactLinks = [
   {
@@ -14,8 +17,8 @@ const contactLinks = [
   {
     icon: MessageCircle,
     label: 'WhatsApp',
-    value: 'Chat on WhatsApp',
-    href: 'https://wa.me/923213762964',
+    value: '+92 321 3762964',
+    href: `https://wa.me/${WHATSAPP_NUMBER}`,
   },
   {
     icon: LinkedinIcon,
@@ -37,11 +40,20 @@ const contactLinks = [
   },
 ];
 
+const WORK_TYPES = [
+  'Website / Web App (React / Next.js)',
+  'Full-Stack Development (Node.js / MongoDB)',
+  'AutoCAD Drawing (Tower / Structural / Site)',
+  'Graphic Design (Logo / Poster / Social Media)',
+  'UI / UX & Portfolio Design',
+  'Other / Custom Project',
+];
+
 export default function Contact() {
   const [form, setForm] = useState({
     name: '',
-    email: '',
-    subject: '',
+    workType: '',
+    budget: '',
     message: '',
   });
   const [sent, setSent] = useState(false);
@@ -51,11 +63,21 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(form.subject || 'Portfolio Contact');
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
-    );
-    window.location.href = `mailto:awaistahir01234@gmail.com?subject=${subject}&body=${body}`;
+
+    const text = [
+      `*New Project Inquiry*`,
+      ``,
+      `*Name:* ${form.name}`,
+      `*Work Type:* ${form.workType}`,
+      `*Budget:* ${form.budget}`,
+      ``,
+      `*Details:*`,
+      form.message,
+    ].join('\n');
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+
     setSent(true);
     setTimeout(() => setSent(false), 4000);
   };
@@ -64,9 +86,9 @@ export default function Contact() {
     <div className="contact-screen">
       <header className="section-head">
         <h1>
-          Get in <span className="accent">Touch</span>
+          Start a <span className="accent">Project</span>
         </h1>
-        <p>Have a project in mind? Let's build something great.</p>
+        <p>Fill out the quick order form and send it straight to my WhatsApp.</p>
       </header>
 
       <div className="contact-grid">
@@ -99,39 +121,73 @@ export default function Contact() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          <div className="form-row">
+          <div className="form-field">
+            <label htmlFor="name">
+              <User size={14} /> Your Name
+            </label>
             <input
+              id="name"
               name="name"
-              placeholder="Your Name"
+              placeholder="e.g. Ahmed Khan"
               value={form.name}
               onChange={handleChange}
               required
             />
+          </div>
+
+          <div className="form-field">
+            <label htmlFor="workType">
+              <Briefcase size={14} /> Work Type
+            </label>
+            <select
+              id="workType"
+              name="workType"
+              value={form.workType}
+              onChange={handleChange}
+              required
+            >
+              <option value="" disabled>
+                Select a service...
+              </option>
+              {WORK_TYPES.map((type) => (
+                <option key={type} value={type}>
+                  {type}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-field">
+            <label htmlFor="budget">
+              <DollarSign size={14} /> Budget (PKR / USD)
+            </label>
             <input
-              name="email"
-              type="email"
-              placeholder="Your Email"
-              value={form.email}
+              id="budget"
+              name="budget"
+              placeholder="e.g. 25,000 PKR or $150"
+              value={form.budget}
               onChange={handleChange}
               required
             />
           </div>
-          <input
-            name="subject"
-            placeholder="Subject"
-            value={form.subject}
-            onChange={handleChange}
-          />
-          <textarea
-            name="message"
-            rows="5"
-            placeholder="Your Message"
-            value={form.message}
-            onChange={handleChange}
-            required
-          />
+
+          <div className="form-field">
+            <label htmlFor="message">
+              <MessageCircle size={14} /> Project Details
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="4"
+              placeholder="Describe your project requirements..."
+              value={form.message}
+              onChange={handleChange}
+              required
+            />
+          </div>
+
           <button type="submit" className="btn primary">
-            <Send size={16} /> {sent ? 'Opening Email...' : 'Send Message'}
+            <Send size={16} /> {sent ? 'Opening WhatsApp...' : 'Send on WhatsApp'}
           </button>
         </motion.form>
       </div>

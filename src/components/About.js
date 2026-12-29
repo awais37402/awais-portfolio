@@ -1,14 +1,52 @@
-import React from 'react';
+// src/components/About.js
+import React, { useEffect, useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Code2, Briefcase, Rocket, Sparkles } from 'lucide-react';
 import '../styles/About.css';
 
 const stats = [
-  { icon: Briefcase, label: 'Years Experience', value: '2+' },
-  { icon: Rocket, label: 'Projects Built', value: '15+' },
-  { icon: Code2, label: 'Technologies', value: '20+' },
-  { icon: Sparkles, label: 'Design Tools', value: '6+' },
+  { icon: Briefcase, label: 'Years Experience', value: 2, suffix: '+' },
+  { icon: Rocket, label: 'Projects Built', value: 15, suffix: '+' },
+  { icon: Code2, label: 'Technologies', value: 20, suffix: '+' },
+  { icon: Sparkles, label: 'Design Tools', value: 6, suffix: '+' },
 ];
+
+function CountUp({ end, suffix = '', duration = 1400 }) {
+  const [count, setCount] = useState(0);
+  const frameRef = useRef(null);
+
+  useEffect(() => {
+    let startTime = null;
+
+    const easeOutQuad = (t) => 1 - (1 - t) * (1 - t);
+
+    const step = (timestamp) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const eased = easeOutQuad(progress);
+      setCount(Math.floor(eased * end));
+
+      if (progress < 1) {
+        frameRef.current = requestAnimationFrame(step);
+      } else {
+        setCount(end);
+      }
+    };
+
+    frameRef.current = requestAnimationFrame(step);
+
+    return () => {
+      if (frameRef.current) cancelAnimationFrame(frameRef.current);
+    };
+  }, [end, duration]);
+
+  return (
+    <>
+      {count}
+      {suffix}
+    </>
+  );
+}
 
 export default function About() {
   return (
@@ -55,7 +93,7 @@ export default function About() {
       </div>
 
       <div className="stats-grid">
-        {stats.map(({ icon: Icon, label, value }, i) => (
+        {stats.map(({ icon: Icon, label, value, suffix }, i) => (
           <motion.div
             key={label}
             className="stat-card"
@@ -64,7 +102,9 @@ export default function About() {
             transition={{ delay: 0.15 + i * 0.08 }}
           >
             <Icon size={22} className="stat-icon" />
-            <div className="stat-value">{value}</div>
+            <div className="stat-value">
+              <CountUp end={value} suffix={suffix} duration={1400 + i * 150} />
+            </div>
             <div className="stat-label">{label}</div>
           </motion.div>
         ))}
